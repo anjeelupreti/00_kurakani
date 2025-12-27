@@ -1,0 +1,60 @@
+{% load static i18n %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block head_title %}My Site{% endblock head_title %}</title>
+
+    <link rel="stylesheet" href="{% static 'src/css/_variables.css' %}">
+    <link rel="stylesheet" href="{% static 'src/css/_bootswatch.scss' %}">
+    <link rel="stylesheet" href="{% static 'src/css/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'src/css/bootstrap.rtl.css' %}">
+    <link rel="stylesheet" href="{% static 'src/css/bootstrap.rtl.min.css' %}">
+
+    {% block extra_head %}
+    {% endblock extra_head %}
+</head>
+<body>
+
+    {% if messages %}
+    <div style="position: fixed; top: 1rem; right: 1rem; z-index: 1050;">
+        {% for message in messages %}
+            {% if message.tags == "debug" %}
+                {% set alert_class = "alert-secondary" %}
+            {% elif message.tags == "info" %}
+                {% set alert_class = "alert-info" %}
+            {% elif message.tags == "success" %}
+                {% set alert_class = "alert-success" %}
+            {% elif message.tags == "warning" %}
+                {% set alert_class = "alert-warning" %}
+            {% elif message.tags == "error" %}
+                {% set alert_class = "alert-danger" %}
+            {% else %}
+                {% set alert_class = "alert-info" %}
+            {% endif %}
+            
+            <div class="alert {{ alert_class }} alert-dismissible fade show" role="alert">
+                <strong>{{ message.level_tag|title }}!</strong> {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        {% endfor %}
+    </div>
+{% endif %}
+
+
+
+    <main class="container my-4">
+        {% block content %}
+        {% endblock content %}
+    </main>
+
+    {% block extra_body %}
+    {% endblock extra_body %}
+
+    <script src="{% static 'src/js/bootstrap.bundle.min.js' %}"></script>
+    {% block extra_js %}
+    {% endblock extra_js %}
+</body>
+</html>
