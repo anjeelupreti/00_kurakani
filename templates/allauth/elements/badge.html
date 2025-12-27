@@ -1,5 +1,18 @@
 {% load allauth %}
-<strong {% if attrs.title %}title="{{ attrs.title }}"{% endif %}>
+
+<span
+    class="badge rounded-pill
+    {% if attrs.variant == 'primary' %}bg-primary
+    {% elif attrs.variant == 'secondary' %}bg-secondary
+    {% elif attrs.variant == 'success' %}bg-success
+    {% elif attrs.variant == 'danger' %}bg-danger
+    {% elif attrs.variant == 'warning' %}bg-warning
+    {% elif attrs.variant == 'info' %}bg-info
+    {% elif attrs.variant == 'light' %}bg-light text-dark
+    {% elif attrs.variant == 'dark' %}bg-dark
+    {% else %}bg-primary{% endif %}"
+    {% if attrs.title %}title="{{ attrs.title }}"{% endif %}
+>
     {% slot %}
     {% endslot %}
-</strong>
+</span>

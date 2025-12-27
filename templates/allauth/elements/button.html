@@ -1,12 +1,41 @@
 {% load allauth %}
 {% comment %} djlint:off {% endcomment %}
+
 <{% if attrs.href %}a href="{{ attrs.href }}"{% else %}button{% endif %}
-{% if attrs.form %}form="{{ attrs.form }}"{% endif %}
-{% if attrs.id %}id="{{ attrs.id }}"{% endif %}
-{% if attrs.name %}name="{{ attrs.name }}"{% endif %}
-{% if attrs.value %}value="{{ attrs.value }}"{% endif %}
-{% if attrs.type %}type="{{ attrs.type }}"{% endif %}
+    class="
+        btn
+        {% if 'outline' in tags %}
+            {% if 'primary' in tags %} btn-outline-primary
+            {% elif 'secondary' in tags %} btn-outline-secondary
+            {% elif 'success' in tags %} btn-outline-success
+            {% elif 'info' in tags %} btn-outline-info
+            {% elif 'warning' in tags %} btn-outline-warning
+            {% elif 'danger' in tags %} btn-outline-danger
+            {% elif 'light' in tags %} btn-outline-light
+            {% elif 'dark' in tags %} btn-outline-dark
+            {% else %} btn-outline-primary
+            {% endif %}
+        {% else %}
+            {% if 'primary' in tags %} btn-primary
+            {% elif 'secondary' in tags %} btn-secondary
+            {% elif 'success' in tags %} btn-success
+            {% elif 'info' in tags %} btn-info
+            {% elif 'warning' in tags %} btn-warning
+            {% elif 'danger' in tags %} btn-danger
+            {% elif 'light' in tags %} btn-light
+            {% elif 'dark' in tags %} btn-dark
+            {% elif 'link' in tags %} btn-link
+            {% else %} btn-primary
+            {% endif %}
+        {% endif %}
+        {% if attrs.class %} {{ attrs.class }}{% endif %}
+    "
+    {% if attrs.form %}form="{{ attrs.form }}"{% endif %}
+    {% if attrs.id %}id="{{ attrs.id }}"{% endif %}
+    {% if attrs.name %}name="{{ attrs.name }}"{% endif %}
+    {% if attrs.value %}value="{{ attrs.value }}"{% endif %}
+    {% if attrs.type %}type="{{ attrs.type }}"{% endif %}
 >
-{% slot %}
-{% endslot %}
+    {% slot %}
+    {% endslot %}
 </{% if attrs.href %}a{% else %}button{% endif %}>

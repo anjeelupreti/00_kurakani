@@ -1,5 +1,26 @@
 {% load allauth %}
-<p>
+
+<div class="alert alert-dismissible fade show {% if level == 'error' %}alert-danger
+{% elif level == 'warning' %}alert-warning
+{% elif level == 'success' %}alert-success
+{% elif level == 'info' %}alert-info
+{% else %}alert-secondary{% endif %}" role="alert">
+
+    <button type="button"
+            class="btn-close"
+            data-bs-dismiss="alert"
+            aria-label="Close"></button>
+
+    <strong>
+        {% if level == "error" %}Oh snap!
+        {% elif level == "warning" %}Warning!
+        {% elif level == "success" %}Success!
+        {% elif level == "info" %}Heads up!
+        {% else %}Notice!
+        {% endif %}
+    </strong>
+
     {% slot message %}
     {% endslot %}
-</p>
+
+</div>

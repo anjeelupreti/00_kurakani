@@ -1,5 +1,14 @@
 {% load allauth %}
-<div>
+
+<div
+    class="
+        btn-group
+        {% if attrs.vertical %}btn-group-vertical{% endif %}
+        {% if attrs.class %} {{ attrs.class }}{% endif %}
+    "
+    role="group"
+    {% if attrs.aria_label %}aria-label="{{ attrs.aria_label }}"{% endif %}
+>
     {% slot %}
     {% endslot %}
 </div>
