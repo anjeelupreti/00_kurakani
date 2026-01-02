@@ -1,0 +1,444 @@
+{% extends "base/index.html" %}
+{% load static %}
+
+{% block head_title %}Inbox{% endblock head_title %}
+
+{% block extra_head %}
+<style>
+  /* ----------- MAIN WRAPPER ----------- */
+  .inbox-wrapper {
+    display: flex;
+    height: calc(100vh - 70px);
+    background-color: var(--bs-body-bg);
+    overflow: hidden;
+  }
+
+  /* ---------------- SIDEBAR ---------------- */
+  .sidebar {
+    width: 28%;
+    max-width: 400px;
+    border-right: 1px solid var(--bs-border-color);
+    background-color: var(--bs-light);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    transition: transform 0.3s ease;
+  }
+
+  .sidebar-header {
+    height: 72px;
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid var(--bs-border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--bs-light);
+  }
+
+  .sidebar-header h5 { margin: 0; font-weight: 700; }
+
+  .conversation-list {
+    flex: 1;
+    overflow-y: auto;
+    padding-top: 0.5rem;
+  }
+
+  .section-title {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05rem;
+    color: var(--bs-secondary);
+    font-weight: 600;
+    padding: 0.5rem 1.25rem 0.25rem;
+    margin-top: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .conversation-item {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 0.85rem 1.25rem;
+    cursor: pointer;
+    border-radius: 0.4rem;
+    transition: background-color 0.2s;
+  }
+
+  .conversation-item:hover { background-color: var(--bs-primary-bg-subtle); }
+
+  .conversation-item .icon {
+    font-size: 1.4rem;
+    color: var(--bs-primary);
+    background: var(--bs-primary-bg-subtle);
+    border-radius: 50%;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .conversation-item .name { font-weight: 600; margin-bottom: 0.1rem; }
+  .conversation-item .latest { font-size: 0.9rem; color: var(--bs-secondary-color); }
+
+  /* ---------------- CHAT AREA ---------------- */
+  .chat-area {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--bs-light);
+    position: relative;
+  }
+
+  .chat-header {
+    height: 72px;
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid var(--bs-border-color);
+    background-color: var(--bs-light);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .chat-info {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .chat-info .icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: var(--bs-primary-bg-subtle);
+    color: var(--bs-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+  }
+
+  .chat-header .actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .chat-header .actions i {
+    font-size: 1.25rem;
+    color: var(--bs-primary);
+    cursor: pointer;
+  }
+
+  /* ---------------- CHAT MESSAGES ---------------- */
+  .chat-messages {
+    flex: 1;
+    padding: 1.25rem;
+    overflow-y: auto;
+    background-color: var(--bs-light-bg-subtle);
+  }
+
+  .message { display: flex; margin-bottom: 1rem; }
+  .message.sent { justify-content: flex-end; }
+  .message .bubble { max-width: 65%; padding: 0.75rem 1rem; border-radius: 1rem; }
+  .message.sent .bubble { background-color: var(--bs-primary); color: #fff; border-bottom-right-radius: 0.2rem; }
+  .message.received .bubble { background-color: var(--bs-secondary-bg); color: var(--bs-body-color); border-bottom-left-radius: 0.2rem; }
+
+  /* ---------------- INPUT AREA ---------------- */
+  .chat-input-area {
+    border-top: 1px solid var(--bs-border-color);
+    background-color: var(--bs-light);
+    padding: 0.5rem 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    position: relative;
+  }
+
+  .chat-input-area textarea {
+    flex: 1;
+    border-radius: var(--bs-border-radius-pill);
+    resize: none;
+    border: 1px solid var(--bs-border-color);
+    padding: 0.6rem 1rem;
+  }
+
+  .chat-input-area button { border: none; }
+
+  /* Input area plus */
+  .chat-input-area .add-btn {
+    background-color: #fff;
+    color: #000;
+    border: 2px solid #000;
+    font-weight: bold;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    position: relative;
+  }
+
+  .chat-input-area .add-dropup {
+    position: absolute;
+    bottom: 50px;
+    left: 0;
+    background-color: #fff;
+    border: 2px solid #000;
+    border-radius: 0.75rem;
+    box-shadow: var(--bs-box-shadow);
+    width: 200px;
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+    z-index: 10;
+  }
+
+  .chat-input-area .add-dropup.show { display: flex; }
+  .chat-input-area .add-dropup a {
+    padding: 0.6rem 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #000;
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .chat-input-area .add-dropup a:hover { background-color: #f0f0f0; }
+
+  /* ---------------- SIDEBAR ADD BUTTON ---------------- */
+  .sidebar-add-wrapper {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+  }
+
+  .sidebar-add-btn {
+    background-color: #fff;
+    color: #000;
+    border: 2px solid #000;
+    font-weight: bold;
+    border-radius: 50%;
+    width: 52px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 20;
+  }
+
+  .sidebar-add-btn:hover { background-color: #f0f0f0; }
+
+  .sidebar-dropup {
+    position: absolute;
+    bottom: 60px;
+    right: 0;
+    background-color: #fff;
+    border: 2px solid #000;
+    border-radius: 0.75rem;
+    box-shadow: var(--bs-box-shadow);
+    width: 200px;
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+    z-index: 25;
+  }
+
+  .sidebar-dropup.show { display: flex; }
+  .sidebar-dropup a {
+    padding: 0.6rem 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #000;
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .sidebar-dropup a:hover { background-color: #f0f0f0; }
+
+  /* ---------------- MOBILE ---------------- */
+  @media (max-width: 768px) {
+    .inbox-wrapper { flex-direction: column; height: 100vh; }
+
+    .sidebar {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; max-width: 100%;
+      height: 100%;
+      background: var(--bs-light);
+      z-index: 20;
+      transform: translateX(-100%);
+    }
+
+    .sidebar.show { transform: translateX(0); }
+
+    .chat-area { width: 100%; flex: 1; position: relative; }
+
+    .chat-header .mobile-toggle { display: inline-flex; align-items: center; gap: 0.5rem; }
+    .chat-header .chat-info { justify-content: flex-start; gap: 0.5rem; }
+    .chat-header .chat-info div { text-align: left; }
+  }
+
+  @media (min-width: 769px) { .chat-header .mobile-toggle { display: none !important; } }
+
+</style>
+{% endblock extra_head %}
+
+{% block content %}
+<div class="inbox-wrapper">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <h5>Inbox</h5>
+      <i class="bi bi-x-lg fs-5 d-md-none" id="closeSidebar"></i>
+    </div>
+
+    <div class="conversation-list">
+      <!-- Take Notes -->
+      <div class="section-title"><i class="bi bi-journal-text"></i> Take Notes</div>
+      <div class="conversation-item" data-name="My Notes">
+        <div class="icon"><i class="bi bi-journal-text"></i></div>
+        <div>
+          <div class="name">My Notes</div>
+          <div class="latest">Your personal notes</div>
+        </div>
+      </div>
+
+      <!-- Pinned -->
+      <div class="section-title"><i class="bi bi-pin-angle"></i> Pinned</div>
+      <div class="conversation-item" data-name="Alex Johnson">
+        <div class="icon"><i class="bi bi-person-circle"></i></div>
+        <div>
+          <div class="name">Alex Johnson</div>
+          <div class="latest">Important update</div>
+        </div>
+      </div>
+
+      <!-- Messages -->
+      <div class="section-title">Messages</div>
+      <div class="conversation-item" data-name="Maya Verma">
+        <div class="icon"><i class="bi bi-person-circle"></i></div>
+        <div>
+          <div class="name">Maya Verma</div>
+          <div class="latest">Let’s plan the weekend...</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sidebar Add -->
+    <div class="sidebar-add-wrapper">
+      <button class="sidebar-add-btn" id="sidebarAddBtn">
+        <i class="bi bi-envelope-fill"></i>
+      </button>
+      <div class="sidebar-dropup" id="sidebarDropup">
+        <a href="#"><i class="bi bi-person-plus"></i> Message New Person</a>
+        <a href="#"><i class="bi bi-people"></i> Create New Group</a>
+      </div>
+    </div>
+
+  </aside>
+
+  <!-- CHAT AREA -->
+  <section class="chat-area" id="chatArea">
+    <div class="chat-header">
+      <div class="mobile-toggle d-md-none">
+        <button class="btn btn-outline-secondary btn-sm" id="openSidebar">
+          <i class="bi bi-list"></i> Chats
+        </button>
+      </div>
+
+      <div class="chat-info">
+        <div class="icon"><i class="bi bi-person-circle"></i></div>
+        <div>
+          <div class="fw-semibold" id="chatName">Alex Johnson</div>
+          <small class="text-muted">Online</small>
+        </div>
+      </div>
+
+      <div class="actions">
+        <i class="bi bi-telephone"></i>
+        <i class="bi bi-camera-video"></i>
+        <i class="bi bi-info-circle text-primary" id="chatOptions" data-bs-toggle="dropdown" role="button"></i>
+        <ul class="dropdown-menu dropdown-menu-end shadow-sm">
+          <li><a class="dropdown-item" href="#"><i class="bi bi-search me-2"></i>Search</a></li>
+          <li><a class="dropdown-item" href="#"><i class="bi bi-bell-slash me-2"></i>Mute</a></li>
+          <li><a class="dropdown-item" href="#"><i class="bi bi-person-x me-2"></i>Block</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="chat-messages">
+      <div class="message received">
+        <div class="bubble">Hey! How’s the project coming along?</div>
+      </div>
+      <div class="message sent">
+        <div class="bubble">Pretty good. I’ll share the report later today.</div>
+      </div>
+    </div>
+
+    <div class="chat-input-area">
+      <div class="add-btn" id="inputAddBtn"><i class="bi bi-plus-lg"></i></div>
+      <div class="add-dropup" id="inputAddDropup">
+        <a href="#"><i class="bi bi-mic"></i> Voice</a>
+        <a href="#"><i class="bi bi-bar-chart"></i> Poll</a>
+        <a href="#"><i class="bi bi-image"></i> Photo/Video</a>
+        <a href="#"><i class="bi bi-file-earmark-text"></i> Document</a>
+      </div>
+      <textarea rows="1" class="form-control" placeholder="Type a message..."></textarea>
+      <button class="btn btn-primary rounded-circle"><i class="bi bi-send-fill"></i></button>
+    </div>
+  </section>
+
+</div>
+{% endblock content %}
+
+{% block extra_js %}
+<script>
+  // Sidebar toggle for mobile
+  const sidebar = document.getElementById('sidebar');
+  const openSidebar = document.getElementById('openSidebar');
+  const closeSidebar = document.getElementById('closeSidebar');
+  openSidebar?.addEventListener('click', () => sidebar.classList.add('show'));
+  closeSidebar?.addEventListener('click', () => sidebar.classList.remove('show'));
+
+  // Chat switching
+  const conversationItems = document.querySelectorAll('.conversation-item');
+  const chatName = document.getElementById('chatName');
+  conversationItems.forEach(item => {
+    item.addEventListener('click', () => {
+      chatName.textContent = item.dataset.name;
+      sidebar.classList.remove('show');
+    });
+  });
+
+  // Sidebar add dropup
+  const sidebarAddBtn = document.getElementById('sidebarAddBtn');
+  const sidebarDropup = document.getElementById('sidebarDropup');
+  sidebarAddBtn.addEventListener('click', (e) => {
+    sidebarDropup.classList.toggle('show');
+    e.stopPropagation();
+  });
+  document.addEventListener('click', e => {
+    if (!sidebarAddBtn.contains(e.target) && !sidebarDropup.contains(e.target)) sidebarDropup.classList.remove('show');
+  });
+
+  // Input area add dropup
+  const inputAddBtn = document.getElementById('inputAddBtn');
+  const inputAddDropup = document.getElementById('inputAddDropup');
+  inputAddBtn.addEventListener('click', (e) => {
+    inputAddDropup.classList.toggle('show');
+    e.stopPropagation();
+  });
+  document.addEventListener('click', e => {
+    if (!inputAddBtn.contains(e.target) && !inputAddDropup.contains(e.target)) inputAddDropup.classList.remove('show');
+  });
+</script>
+{% endblock extra_js %}

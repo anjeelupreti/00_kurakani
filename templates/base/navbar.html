@@ -1,50 +1,58 @@
 {% load static %}
-<nav class="bg-primary text-white position-fixed vh-100 d-flex flex-column"
-     style="width: 80px; left: 0; top: 0; border-top-right-radius: 1rem; border-bottom-right-radius: 1rem;">
-     
-    
-    
-    <a href="#" class="mb-4 mt-3 text-decoration-none text-white d-flex justify-content-center" title="Home">
-                <i class="bi bi-house fs-4"></i>
-            </a>
-
-    <ul class="nav flex-column text-center mx-auto my-auto">
-        <li class="nav-item mb-3">
-            <a href="#" class="nav-link text-white py-3">
-        <i class="bi bi-chat-dots fs-3"></i>
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top shadow-sm rounded-bottom">
+  <div class="container-fluid">
+    <!-- Left: Logo -->
+    <a class="navbar-brand text-white fw-bold" href="/" title="Home">
+      <i class="bi bi-house fs-4 me-2"></i>
+      Kurakaani 
     </a>
-        </li>
-        <li class="nav-item mb-3">
-            <a href="#" class="nav-link text-white py-3" title="Inbox">
-                <i class="bi bi-envelope fs-4"></i>
-            </a>
-        </li>
-        <li class="nav-item mb-3">
-            <a href="#" class="nav-link text-white py-3" title="Posts">
-                <i class="bi bi-file-text fs-4"></i>
-            </a>
-        </li>
-    </ul>
 
-    <!-- Profile Dropdown pinned at bottom -->
-    <div class="dropdown mb-3 mt-auto d-flex justify-content-center">
-        <a class="nav-link text-white py-3 dropdown-toggle d-flex flex-column align-items-center"
-           href="#" id="profileDropdown" data-bs-toggle="dropdown" aria-expanded="false" title="Profile">
-            <i class="bi bi-person-circle fs-4"></i>
-        </a>
-        <ul class="dropdown-menu dropdown-menu-dark text-small shadow" aria-labelledby="profileDropdown">
-            <li><a class="dropdown-item" href="#">My Profile</a></li>
-            <li><a class="dropdown-item" href="#">Settings</a></li>
-            <li><hr class="dropdown-divider"></li>
-            <li>
-                {% if user.is_authenticated %}
-                    <a class="dropdown-item" href="{% url 'account_logout' %}">Logout</a>
-                {% else %}
-                    <a class="dropdown-item" href="{% url 'account_login' %}">Login</a>
-                    <a class="dropdown-item" href="{% url 'account_signup' %}">Signup</a>
-                {% endif %}
-            </li>
-        </ul>
+    <!-- Toggler for small screens -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar"
+      aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Main Nav -->
+    <div class="collapse navbar-collapse justify-content-center" id="mainNavbar">
+      <ul class="navbar-nav mb-2 mb-lg-0">
+        <li class="nav-item mx-2">
+          <a href="#" class="nav-link text-white" title="Chat">
+            <i class="bi bi-chat-dots fs-5"></i>
+          </a>
+        </li>
+        <li class="nav-item mx-2">
+          <a href="#" class="nav-link text-white" title="Inbox">
+            <i class="bi bi-envelope fs-5"></i>
+          </a>
+        </li>
+        <li class="nav-item mx-2">
+          <a href="#" class="nav-link text-white" title="Posts">
+            <i class="bi bi-file-text fs-5"></i>
+          </a>
+        </li>
+      </ul>
     </div>
 
+    <!-- Profile Dropdown (Right side) -->
+    <div class="dropdown">
+      <a class="nav-link dropdown-toggle text-white d-flex align-items-center" href="#" id="profileDropdown"
+         role="button" data-bs-toggle="dropdown" aria-expanded="false" title="Profile">
+        <i class="bi bi-person-circle fs-5"></i>
+      </a>
+      <ul class="dropdown-menu dropdown-menu-end dropdown-menu-dark shadow-sm" aria-labelledby="profileDropdown">
+        <li><a class="dropdown-item" href="#">My Profile</a></li>
+        <li><a class="dropdown-item" href="#">Settings</a></li>
+        <li><hr class="dropdown-divider"></li>
+        <li>
+          {% if user.is_authenticated %}
+            <a class="dropdown-item" href="{% url 'account_logout' %}">Logout</a>
+          {% else %}
+            <a class="dropdown-item" href="{% url 'account_login' %}">Login</a>
+            <a class="dropdown-item" href="{% url 'account_signup' %}">Signup</a>
+          {% endif %}
+        </li>
+      </ul>
+    </div>
+  </div>
 </nav>

@@ -1,0 +1,517 @@
+{% extends "base/index.html" %}
+{% load static %}
+
+{% block head_title %}Kurakaani - Connect, Chat, Share{% endblock head_title %}
+
+{% block extra_head %}
+<style>
+    body {
+        background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        margin-left: 80px;
+    }
+    
+    .hero-section {
+        min-height: 80vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .hero-content {
+        animation: fadeInUp 1s ease-out;
+        z-index: 2;
+    }
+    
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    
+    .floating-shapes {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        z-index: 1;
+    }
+    
+    .shape {
+        position: absolute;
+        border-radius: 50%;
+        opacity: 0.1;
+        animation: float 20s infinite ease-in-out;
+    }
+    
+    .shape:nth-child(1) {
+        width: 200px;
+        height: 200px;
+        background: #333;
+        top: 10%;
+        left: 10%;
+        animation-delay: 0s;
+    }
+    
+    .shape:nth-child(2) {
+        width: 150px;
+        height: 150px;
+        background: #555;
+        top: 60%;
+        right: 15%;
+        animation-delay: 2s;
+    }
+    
+    .shape:nth-child(3) {
+        width: 100px;
+        height: 100px;
+        background: #28a745;
+        bottom: 20%;
+        left: 20%;
+        animation-delay: 4s;
+    }
+    
+    @keyframes float {
+        0%, 100% {
+            transform: translateY(0) rotate(0deg);
+        }
+        33% {
+            transform: translateY(-30px) rotate(120deg);
+        }
+        66% {
+            transform: translateY(30px) rotate(240deg);
+        }
+    }
+    
+    .feature-card {
+        transition: all 0.3s ease;
+        height: 100%;
+        border: 2px solid #333;
+        background: white;
+    }
+    
+    .feature-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 10px 30px rgba(51, 51, 51, 0.15);
+    }
+    
+    .feature-icon {
+        width: 80px;
+        height: 80px;
+        border-radius: 25px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2.5rem;
+        margin: 0 auto 1rem;
+        animation: pulse 2s infinite;
+    }
+    
+    @keyframes pulse {
+        0%, 100% {
+            transform: scale(1);
+        }
+        50% {
+            transform: scale(1.05);
+        }
+    }
+    
+    .cta-button {
+        padding: 1rem 2.5rem;
+        font-size: 1.2rem;
+        border-radius: 50px;
+        border: 3px solid #333;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .cta-button:hover {
+        transform: scale(1.05);
+        box-shadow: 0 5px 20px rgba(51, 51, 51, 0.3);
+    }
+    
+    .stats-section {
+        background: white;
+        border-radius: 25px;
+        border: 2px solid #333;
+        padding: 3rem 2rem;
+        margin: 3rem 0;
+    }
+    
+    .stat-number {
+        font-size: 3rem;
+        font-weight: bold;
+        color: #333;
+        font-family: 'Cabin Sketch', cursive;
+        animation: countUp 2s ease-out;
+    }
+    
+    @keyframes countUp {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    
+    .testimonial-card {
+        background: white;
+        border-radius: 25px;
+        border: 2px solid #333;
+        padding: 2rem;
+        margin: 1rem;
+        transition: all 0.3s ease;
+    }
+    
+    .testimonial-card:hover {
+        transform: scale(1.02);
+    }
+    
+    .wave-divider {
+        width: 100%;
+        overflow: hidden;
+        line-height: 0;
+    }
+    
+    .wave-divider svg {
+        position: relative;
+        display: block;
+        width: calc(100% + 1.3px);
+        height: 60px;
+    }
+    
+    .scroll-indicator {
+        position: absolute;
+        bottom: 30px;
+        left: 50%;
+        transform: translateX(-50%);
+        animation: bounce 2s infinite;
+    }
+    
+    @keyframes bounce {
+        0%, 100% {
+            transform: translateX(-50%) translateY(0);
+        }
+        50% {
+            transform: translateX(-50%) translateY(10px);
+        }
+    }
+    
+    .badge-custom {
+        padding: 0.5rem 1rem;
+        border-radius: 25px;
+        border: 2px solid #333;
+        font-weight: bold;
+    }
+</style>
+{% endblock extra_head %}
+
+{% block content %}
+<!-- Hero Section -->
+<div class="hero-section">
+    <div class="floating-shapes">
+        <div class="shape"></div>
+        <div class="shape"></div>
+        <div class="shape"></div>
+    </div>
+    
+    <div class="hero-content text-center">
+        <span class="badge bg-primary badge-custom mb-3">
+            <i class="bi bi-stars me-2"></i>Welcome 
+        </span>
+        <h1 class="display-1 fw-bold mb-4" style="font-family: 'Cabin Sketch', cursive;">
+            Kurakaani - For Everyone
+        </h1>
+        <p class="lead fs-3 mb-5 text-muted">
+            Connect, Chat, Share - All in One Place
+        </p>
+        <div class="d-flex gap-3 justify-content-center flex-wrap">
+            <a href="{% url 'account_signup' %}" class="btn btn-primary cta-button">
+                <i class="bi bi-rocket-takeoff me-2"></i>Get Started
+            </a>
+            <a href="#features" class="btn btn-outline-primary cta-button">
+                <i class="bi bi-info-circle me-2"></i>Learn More
+            </a>
+        </div>
+    </div>
+    
+    <div class="scroll-indicator">
+        <i class="bi bi-chevron-down fs-2 text-primary"></i>
+    </div>
+</div>
+
+<!-- Wave Divider -->
+<div class="wave-divider">
+    <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
+        <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" fill="#ffffff"></path>
+    </svg>
+</div>
+
+<!-- Stats Section -->
+<div class="container">
+    <div class="stats-section">
+        <div class="row text-center">
+            <div class="col-md-4 mb-4 mb-md-0">
+                <div class="stat-number">10K+</div>
+                <p class="text-muted fs-5">Active Users</p>
+            </div>
+            <div class="col-md-4 mb-4 mb-md-0">
+                <div class="stat-number">1M+</div>
+                <p class="text-muted fs-5">Messages Sent</p>
+            </div>
+            <div class="col-md-4">
+                <div class="stat-number">50K+</div>
+                <p class="text-muted fs-5">Stories Shared</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Features Section -->
+<div class="container my-5 py-5" id="features">
+    <div class="text-center mb-5">
+        <h2 class="display-4 fw-bold mb-3" style="font-family: 'Cabin Sketch', cursive;">
+            Amazing Features
+        </h2>
+        <p class="lead text-muted">Everything you need to stay connected</p>
+    </div>
+    
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card feature-card">
+                <div class="card-body text-center p-4">
+                    <div class="feature-icon bg-primary text-white">
+                        <i class="bi bi-chat-dots-fill"></i>
+                    </div>
+                    <h3 class="h4 mb-3">Real-time Chat</h3>
+                    <p class="text-muted">
+                        Instant messaging with friends and family. Send texts, emojis, and more in real-time.
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="card feature-card">
+                <div class="card-body text-center p-4">
+                    <div class="feature-icon bg-success text-white">
+                        <i class="bi bi-camera-fill"></i>
+                    </div>
+                    <h3 class="h4 mb-3">Share Stories</h3>
+                    <p class="text-muted">
+                        Post photos and videos that disappear after 24 hours. Share your moments with the world.
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="card feature-card">
+                <div class="card-body text-center p-4">
+                    <div class="feature-icon bg-info text-white">
+                        <i class="bi bi-telephone-fill"></i>
+                    </div>
+                    <h3 class="h4 mb-3">Voice & Video Calls</h3>
+                    <p class="text-muted">
+                        Crystal clear voice and HD video calls. Connect face-to-face from anywhere in the world.
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="card feature-card">
+                <div class="card-body text-center p-4">
+                    <div class="feature-icon bg-warning text-white">
+                        <i class="bi bi-folder-fill"></i>
+                    </div>
+                    <h3 class="h4 mb-3">File Sharing</h3>
+                    <p class="text-muted">
+                        Share documents, images, videos, and more. Fast and secure file transfers up to 2GB.
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="card feature-card">
+                <div class="card-body text-center p-4">
+                    <div class="feature-icon bg-danger text-white">
+                        <i class="bi bi-sticky-fill"></i>
+                    </div>
+                    <h3 class="h4 mb-3">Smart Notes</h3>
+                    <p class="text-muted">
+                        Create, organize, and share notes. Keep your thoughts organized and accessible.
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="card feature-card">
+                <div class="card-body text-center p-4">
+                    <div class="feature-icon bg-secondary text-white">
+                        <i class="bi bi-shield-lock-fill"></i>
+                    </div>
+                    <h3 class="h4 mb-3">End-to-End Encryption</h3>
+                    <p class="text-muted">
+                        Your privacy matters. All messages are encrypted and secure from end to end.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Testimonials Section -->
+<div class="container my-5 py-5">
+    <div class="text-center mb-5">
+        <h2 class="display-4 fw-bold mb-3" style="font-family: 'Cabin Sketch', cursive;">
+            What People Say
+        </h2>
+        <p class="lead text-muted">Join thousands of satisfied users</p>
+    </div>
+    
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="testimonial-card">
+                <div class="d-flex align-items-center mb-3">
+                    <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
+                        <i class="bi bi-person-fill fs-4"></i>
+                    </div>
+                    <div class="ms-3">
+                        <h5 class="mb-0">Sarah Johnson</h5>
+                        <small class="text-muted">Designer</small>
+                    </div>
+                </div>
+                <p class="text-muted">
+                    "Kurakaani has completely changed how I communicate with my team. The interface is intuitive and the features are exactly what we needed!"
+                </p>
+                <div class="text-warning">
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="testimonial-card">
+                <div class="d-flex align-items-center mb-3">
+                    <div class="bg-success text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
+                        <i class="bi bi-person-fill fs-4"></i>
+                    </div>
+                    <div class="ms-3">
+                        <h5 class="mb-0">Michael Chen</h5>
+                        <small class="text-muted">Developer</small>
+                    </div>
+                </div>
+                <p class="text-muted">
+                    "The best messaging app I've used. Fast, reliable, and secure. The video call quality is outstanding!"
+                </p>
+                <div class="text-warning">
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="testimonial-card">
+                <div class="d-flex align-items-center mb-3">
+                    <div class="bg-info text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
+                        <i class="bi bi-person-fill fs-4"></i>
+                    </div>
+                    <div class="ms-3">
+                        <h5 class="mb-0">Emily Rodriguez</h5>
+                        <small class="text-muted">Teacher</small>
+                    </div>
+                </div>
+                <p class="text-muted">
+                    "I love how easy it is to share files and create notes. It's perfect for coordinating with my students and colleagues."
+                </p>
+                <div class="text-warning">
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- CTA Section -->
+<div class="container my-5 py-5">
+    <div class="card border-3 border-primary" style="border-radius: 25px; overflow: hidden;">
+        <div class="card-body text-center p-5" style="background: linear-gradient(135deg, #333 0%, #555 100%);">
+            <h2 class="display-4 text-white fw-bold mb-4" style="font-family: 'Cabin Sketch', cursive;">
+                Ready to Get Started?
+            </h2>
+            <p class="lead text-white mb-4">
+                Join Kurakaani today and experience the future of communication
+            </p>
+            <a href="{% url 'account_signup' %}" class="btn btn-light btn-lg cta-button">
+                <i class="bi bi-arrow-right-circle me-2"></i>Create Free Account
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock content %}
+
+{% block extra_js %}
+<script>
+    // Smooth scrolling for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        });
+    });
+    
+    // Intersection Observer for animations
+    const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+    };
+    
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(0)';
+            }
+        });
+    }, observerOptions);
+    
+    // Observe all feature cards
+    document.querySelectorAll('.feature-card, .testimonial-card').forEach(card => {
+        card.style.opacity = '0';
+        card.style.transform = 'translateY(30px)';
+        card.style.transition = 'all 0.6s ease-out';
+        observer.observe(card);
+    });
+</script>
+{% endblock extra_js %}

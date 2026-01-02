@@ -2,51 +2,55 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>{% block head_title %}My Site{% endblock head_title %}</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+  <title>{% block head_title %}My Site{% endblock head_title %}</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="{% static 'src/css/bootstrap.min.css' %}">
+  <link rel="stylesheet" href="{% static 'src/css/bootswatch.css' %}">
+  <link rel="stylesheet" href="{% static 'src/css/_variables.css' %}">
+  
+  <style>
+    body {
+      padding-top: 70px; 
+      min-height: 100vh;
+      background-color: var(--bs-body-bg);
+    }
 
+    main {
+      width: 100%;
+      padding: 0; 
+      margin: 0;
+    }
+  </style>
 
-    <link rel="stylesheet" href="{% static 'src/css/bootstrap.min.css' %}">
-    <link rel="stylesheet" href="{% static 'src/css/bootswatch.css' %}">
-    <link rel="stylesheet" href="{% static 'src/css/_variables.css' %}">
-    <style>
-        nav {
-    left: 0;
-    top: 0;
-    border-top-right-radius: 1rem;
-    border-bottom-right-radius: 1rem;
-}
-    </style>
-
-    {% block extra_head %}{% endblock extra_head %}
+  {% block extra_head %}{% endblock extra_head %}
 </head>
 <body>
 
-{% include "base/navbar.html" %}
+  {% include "base/navbar.html" %}
 
-{% if messages %}
-<div class="position-fixed top-0 end-0 p-3" style="z-index: 1080;">
+  {% if messages %}
+  <div class="position-fixed top-0 end-0 p-3" style="z-index: 1080;">
     {% for message in messages %}
-        <div class="alert alert-{{ message.tags|default:'info' }} alert-dismissible fade show shadow-sm mb-2">
-            {{ message }}
-            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-        </div>
+      <div class="alert alert-{{ message.tags|default:'info' }} alert-dismissible fade show shadow-sm mb-2">
+        {{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+      </div>
     {% endfor %}
-</div>
-{% endif %}
+  </div>
+  {% endif %}
 
-<main class="container my-4">
+  <main>
     {% block content %}{% endblock content %}
-</main>
+  </main>
 
-{% block extra_body %}{% endblock extra_body %}
+  {% block extra_body %}{% endblock extra_body %}
 
-<script src="{% static 'src/js/bootstrap.bundle.min.js' %}"></script>
-{% block extra_js %}{% endblock extra_js %}
+  <script src="{% static 'src/js/bootstrap.bundle.min.js' %}"></script>
+  {% block extra_js %}{% endblock extra_js %}
 
 </body>
 </html>

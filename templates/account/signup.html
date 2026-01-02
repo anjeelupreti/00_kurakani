@@ -1,45 +1,148 @@
-{% extends "account/base_entrance.html" %}
-{% load allauth i18n %}
-{% block head_title %}
-    {% trans "Signup" %}
-{% endblock head_title %}
+{% extends "allauth/layouts/base.html" %}
+{% load i18n widget_tweaks socialaccount static %}
+
+{% block head_title %}{% trans "Sign Up" %}{% endblock %}
+
+{% block extra_head %}
+<style>
+    .login-wrapper {
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        height: calc(100vh - 40px);
+        padding: 0 1rem;
+    }
+
+    .login-logo {
+        font-size: 8rem;
+        font-weight: bold;
+        color: #000000;
+        text-align: center;
+        margin-right: 30rem;
+        flex-shrink: 0;
+    }
+
+    .login-card {
+        width: 100%;
+        max-width: 500px;
+    }
+
+    .login-card .card-body {
+        padding: 5rem;
+    }
+
+    @media (max-width: 768px) {
+        .login-wrapper {
+            flex-direction: column-reverse;
+            justify-content: center;
+            height: auto;
+            gap: 1rem;
+            padding: 2rem 1rem;
+        }
+
+        .login-logo {
+            font-size: 4rem;
+            margin-right: 0;
+            margin-bottom: 1rem;
+        }
+    }
+
+    /* Additional styles for signup page */
+    .signup-link {
+        color: #6c757d;
+        text-decoration: none;
+    }
+    
+    .signup-link:hover {
+        color: #0d6efd;
+        text-decoration: underline;
+    }
+</style>
+{% endblock %}
+
 {% block content %}
-    {% element h1 %}
-        {% trans "Sign Up" %}
-    {% endelement %}
-    {% setvar link %}
-        <a href="{{ login_url }}">
-        {% endsetvar %}
-        {% setvar end_link %}
-        </a>
-    {% endsetvar %}
-    {% element p %}
-        {% blocktranslate %}Already have an account? Then please {{ link }}sign in{{ end_link }}.{% endblocktranslate %}
-    {% endelement %}
-    {% if not SOCIALACCOUNT_ONLY %}
-        {% url 'account_signup' as action_url %}
-        {% element form form=form method="post" action=action_url tags="entrance,signup" %}
-            {% slot body %}
-                {% csrf_token %}
-                {% element fields form=form unlabeled=True %}
-                {% endelement %}
-                {{ redirect_field }}
-            {% endslot %}
-            {% slot actions %}
-                {% element button tags="prominent,signup" type="submit" %}
-                    {% trans "Sign Up" %}
-                {% endelement %}
-            {% endslot %}
-        {% endelement %}
-    {% endif %}
-    {% if PASSKEY_SIGNUP_ENABLED %}
-        {% element hr %}
-        {% endelement %}
-        {% element button href=signup_by_passkey_url tags="prominent,signup,outline,primary" %}
-            {% trans "Sign up using a passkey" %}
-        {% endelement %}
-    {% endif %}
-    {% if SOCIALACCOUNT_ENABLED %}
-        {% include "socialaccount/snippets/login.html" with page_layout="entrance" %}
-    {% endif %}
-{% endblock content %}
+
+{% include "base/navbar.html" %}
+
+<div class="login-wrapper">
+    <div class="login-logo">
+        @kurakaani
+    </div>
+
+    <div class="login-card card shadow-sm">
+        <div class="card-body">
+
+            <h1 class="text-center mb-4">{% trans "Sign Up" %}</h1>
+
+            <p class="text-center small text-muted mb-4">
+                {% blocktranslate %}Already have an account? Then please <a href="{{ login_url }}" class="signup-link">sign in</a>.{% endblocktranslate %}
+            </p>
+
+            {% if not SOCIALACCOUNT_ONLY %}
+                <form method="post" action="{% url 'account_signup' %}">
+                    {% csrf_token %}
+                    
+                    {% for field in form %}
+                        <div class="mb-3">
+                            <label for="{{ field.id_for_label }}" class="form-label">
+                                {{ field.label }}{% if field.field.required %} *{% endif %}
+                            </label>
+                            {{ field|add_class:"form-control" }}
+                            {% if field.errors %}
+                                <div class="text-danger small mt-1">{{ field.errors|striptags }}</div>
+                            {% endif %}
+                            {% if field.help_text %}
+                                <div class="form-text">{{ field.help_text }}</div>
+                            {% endif %}
+                        </div>
+                    {% endfor %}
+
+                    {{ redirect_field }}
+
+                    <div class="d-grid mb-4">
+                        <button type="submit" class="btn btn-primary">{% trans "Sign Up" %}</button>
+                    </div>
+                </form>
+            {% endif %}
+
+            {% if PASSKEY_SIGNUP_ENABLED %}
+                <hr class="my-4">
+                <a href="{{ signup_by_passkey_url }}" class="btn btn-outline-primary w-100 d-flex align-items-center justify-content-center gap-2 mb-3">
+                    <i class="bi bi-shield-lock"></i>
+                    {% trans "Sign up using a passkey" %}
+                </a>
+            {% endif %}
+
+            {% if SOCIALACCOUNT_ENABLED %}
+                <hr class="my-4">
+                <div class="d-grid gap-2">
+                    <!-- Google -->
+                    <a href="{% provider_login_url 'google' process='signup' %}" 
+                       class="btn btn-outline-danger w-100 d-flex align-items-center justify-content-center gap-2">
+                        <i class="bi bi-google"></i> Sign up with Google
+                    </a>
+                    <!-- GitHub -->
+                    <a href="{% provider_login_url 'github' process='signup' %}" 
+                       class="btn btn-outline-dark w-100 d-flex align-items-center justify-content-center gap-2">
+                        <i class="bi bi-github"></i> Sign up with GitHub
+                    </a>
+                    <!-- LinkedIn -->
+                    <a href="{% provider_login_url 'linkedin_oauth2' process='signup' %}" 
+                       class="btn btn-outline-primary w-100 d-flex align-items-center justify-content-center gap-2">
+                        <i class="bi bi-linkedin"></i> Sign up with LinkedIn
+                    </a>
+                </div>
+            {% endif %}
+
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+
+
+
+
+
+
